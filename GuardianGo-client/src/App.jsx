@@ -3,7 +3,7 @@ import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import TopBar from "./components/TopBar";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/NavBar";
 import Chatbot from "./components/Chatbot";
 import Footer from "./components/Footer";
 
