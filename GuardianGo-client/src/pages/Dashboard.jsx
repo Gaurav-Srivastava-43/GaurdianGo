@@ -16,7 +16,6 @@ import { guardianGoData } from "../data/guardianGoData";
 
 function Dashboard() {
   const [deviceConnected, setDeviceConnected] = useState(true);
-  const [sosActive, setSosActive] = useState(false);
 
   return (
     <div className="py-12 sm:py-16 lg:py-20">
@@ -166,10 +165,7 @@ function Dashboard() {
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
 
-            <SOSCard
-              active={sosActive}
-              onClick={() => setSosActive(!sosActive)}
-            />
+            <SOSCard/>
 
             <SafetyCard
               icon={Timer}
@@ -214,117 +210,183 @@ function Dashboard() {
 ========================================================= */
 
 function HealthAnalytics() {
+  const [timeRange, setTimeRange] = useState("24 Hours");
+
+  const ranges = {
+    "24 Hours": [
+      { time: "00:00", hr: 76, spo2: 98 },
+      { time: "04:00", hr: 74, spo2: 97 },
+      { time: "08:00", hr: 80, spo2: 98 },
+      { time: "12:00", hr: 82, spo2: 98 },
+      { time: "16:00", hr: 79, spo2: 99 },
+      { time: "20:00", hr: 78, spo2: 98 },
+    ],
+    "7 Days": [
+      { time: "Mon", hr: 77, spo2: 98 },
+      { time: "Tue", hr: 79, spo2: 98 },
+      { time: "Wed", hr: 76, spo2: 97 },
+      { time: "Thu", hr: 81, spo2: 98 },
+      { time: "Fri", hr: 78, spo2: 99 },
+      { time: "Sat", hr: 80, spo2: 98 },
+      { time: "Sun", hr: 78, spo2: 98 },
+    ],
+    "30 Days": [
+      { time: "Week 1", hr: 78, spo2: 98 },
+      { time: "Week 2", hr: 79, spo2: 98 },
+      { time: "Week 3", hr: 77, spo2: 97 },
+      { time: "Week 4", hr: 78, spo2: 98 },
+    ],
+  };
+
+  const history = ranges[timeRange];
 
   return (
-    <div className="rounded-4xl bg-[#17323A] p-5 text-white shadow-2xl sm:p-7">
-
-      <div className="flex items-start justify-between">
-
+    <section className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
+          <h2 className="text-2xl font-bold text-[#17323A]">
+            Health Analytics
+          </h2>
 
-          <p className="text-[10px] uppercase tracking-[.2em] text-white/40">
-            IoT / Blynk data
+          <p className="mt-1 text-sm text-gray-600">
+            Heart rate and SpO₂ monitoring history
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {Object.keys(ranges).map((range) => (
+            <button
+              key={range}
+              onClick={() => setTimeRange(range)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                timeRange === range
+                  ? "bg-[#67A2C5] text-white"
+                  : "bg-white text-[#17323A] border border-gray-200 hover:bg-gray-50"
+              }`}
+            >
+              {range}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Current readings */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="rounded-2xl bg-white p-5 shadow-sm">
+          <p className="text-sm text-gray-500">Heart Rate</p>
+
+          <div className="mt-2 flex items-end gap-2">
+            <span className="text-3xl font-bold text-[#17323A]">
+              {guardianGoData.vitals.heartRate.value}
+            </span>
+
+            <span className="mb-1 text-sm text-gray-500">
+              {guardianGoData.vitals.heartRate.unit}
+            </span>
+          </div>
+
+          <p className="mt-2 text-xs text-gray-500">
+            Current device reading
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white p-5 shadow-sm">
+          <p className="text-sm text-gray-500">SpO₂</p>
+
+          <div className="mt-2 flex items-end gap-2">
+            <span className="text-3xl font-bold text-[#17323A]">
+              {guardianGoData.vitals.spo2.value}
+            </span>
+
+            <span className="mb-1 text-sm text-gray-500">
+              {guardianGoData.vitals.spo2.unit}
+            </span>
+          </div>
+
+          <p className="mt-2 text-xs text-gray-500">
+            Current device reading
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white p-5 shadow-sm">
+          <p className="text-sm text-gray-500">Monitoring Period</p>
+
+          <p className="mt-2 text-2xl font-bold text-[#17323A]">
+            {timeRange}
           </p>
 
-          <h3 className="mt-2 text-2xl font-bold">
-            Live Health Analytics
+          <p className="mt-2 text-xs text-gray-500">
+            Selected history range
+          </p>
+        </div>
+      </div>
+
+      {/* History */}
+      <div className="rounded-2xl bg-[#17323A] p-6 shadow-sm">
+        <div className="mb-5">
+          <h3 className="text-lg font-semibold text-white">
+            Vital History
           </h3>
 
+          <p className="text-sm text-white/50">
+            Reference readings for the selected period
+          </p>
         </div>
 
-        <Activity className="text-[#9BCEC1]" />
+        <div className="space-y-5">
+          {history.map((item, index) => (
+            <div key={`${item.time}-${index}`}>
+              <div className="mb-2 flex-col text-sm">
+                <span className="font-bold bg-[#FFB6A6] rounded-full inline-block p-1 mb-1 text-gray">
+                  {item.time}
+                </span>
 
-      </div>
+                <div className="flex gap-4 justify-between">
+                  <span className="text-white">
+                    HR: {item.hr} BPM
+                  </span>
 
+                  <span className="text-white">
+                    SpO₂: {item.spo2}%
+                  </span>
+                </div>
+              </div>
 
-      {/* VITALS */}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                  <div
+                    className="h-full rounded-full bg-[#67A2C5]"
+                    style={{
+                      width: `${Math.min((item.hr / 120) * 100, 100)}%`,
+                    }}
+                  />
+                </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
-
-        <Vital
-          icon={HeartPulse}
-          title="Heart Rate"
-          value={guardianGoData.vitals.heartRate.value}
-          unit={guardianGoData.vitals.heartRate.unit}
-        />
-
-        <Vital
-          icon={Droplets}
-          title="SpO₂"
-          value={guardianGoData.vitals.spo2.value}
-          unit={guardianGoData.vitals.spo2.unit}
-        />
-
-        <Vital
-          icon={BatteryCharging}
-          title="Battery"
-          value={guardianGoData.device.battery}
-          unit="%"
-        />
-
-      </div>
-
-
-      {/* HEART RATE HISTORY */}
-
-      <div className="mt-4 rounded-3xl bg-white/6 p-5">
-
-        <div className="flex justify-between text-xs text-white/45">
-
-          <span>
-            Heart rate history
-          </span>
-
-          <span>
-            Last 24 hours
-          </span>
-
-        </div>
-
-        <div className="mt-5 flex h-36 items-end gap-1">
-
-          {[
-            42,
-            58,
-            47,
-            65,
-            51,
-            72,
-            64,
-            78,
-            55,
-            69,
-            82,
-            68,
-            76,
-            60,
-            73,
-            88,
-            71,
-            79,
-          ].map((height, index) => (
-
-            <div
-              key={index}
-              className="flex-1 rounded-t-full bg-[#9BCEC1]/70"
-              style={{
-                height: `${height}%`,
-              }}
-            />
-
+                <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                  <div
+                    className="h-full rounded-full bg-[#9BCEC1]"
+                    style={{
+                      width: `${Math.min(item.spo2, 100)}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
           ))}
-
         </div>
 
+        <div className="mt-6 rounded-xl bg-[#FFEBD3] p-4 text-sm text-[#17323A]">
+          <strong>Note:</strong> Historical readings shown here are temporary
+          frontend data. They will later be replaced with actual readings
+          retrieved through the backend/Blynk integration.
+        </div>
       </div>
-
-    </div>
+    </section>
   );
 }
 
-
 /* =========================================================
-   VITAL
+   VITAL : NOT IN USE FOR NOW
 ========================================================= */
 
 function Vital({
@@ -502,63 +564,93 @@ function HealthTool({
    SOS
 ========================================================= */
 
-function SOSCard({
-  active,
-  onClick,
-}) {
+function SOSCard() {
+  const { safety } = guardianGoData;
+
+  const sosActive = safety.sosActive;
 
   return (
-    <div className="rounded-4xl bg-[#FFB6A6]/55 p-6">
+    <div className="rounded-2xl bg-white p-6 shadow-sm">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="text-lg font-semibold text-[#17323A]">
+            Emergency SOS
+          </h3>
 
-      <ShieldAlert size={24} />
-
-      <h3 className="mt-5 text-xl font-bold">
-        Emergency SOS
-      </h3>
-
-      <p className="mt-2 text-sm leading-6 text-[#17323A]/60">
-        Emergency activation and device-side SOS workflows
-        will eventually be connected to the GuardianGo backend.
-      </p>
-
-      <button
-        onClick={onClick}
-        className={`mt-6 w-full rounded-2xl py-4 text-sm font-extrabold transition ${
-          active
-            ? "bg-[#17323A] text-white"
-            : "bg-white/70 hover:bg-white"
-        }`}
-      >
-        {active
-          ? "SOS ACTIVE — RESET"
-          : "ACTIVATE SOS"}
-      </button>
-
-      {active && (
-
-        <div className="mt-4 rounded-2xl bg-white/55 p-4">
-
-          <div className="flex items-center gap-2 text-xs font-bold">
-
-            <AlertTriangle size={15} />
-
-            Temporary frontend SOS state
-
-          </div>
-
-          <p className="mt-2 text-xs leading-5 text-[#17323A]/55">
-            This does not send a real emergency notification.
-            The actual SOS workflow will be connected later.
+          <p className="mt-1 text-sm text-gray-500">
+            Current emergency safety status
           </p>
-
         </div>
 
-      )}
+        <div
+          className={`rounded-full px-4 py-2 text-sm font-semibold ${
+            sosActive
+              ? "bg-red-100 text-red-700"
+              : "bg-[#9BCEC1]/30 text-[#17323A]"
+          }`}
+        >
+          {sosActive ? "SOS ACTIVE" : "No Active SOS"}
+        </div>
+      </div>
 
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-xl bg-[#FFEBD3] p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Trigger Source
+          </p>
+
+          <p className="mt-2 font-semibold text-[#17323A]">
+            {safety.triggerSource || "None"}
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FFEBD3] p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Disarm Action
+          </p>
+
+          <p className="mt-2 font-semibold text-[#17323A]">
+            {safety.disarmAction || "None"}
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FFEBD3] p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Countdown
+          </p>
+
+          <p className="mt-2 font-semibold text-[#17323A]">
+            {sosActive
+              ? `${safety.countdown} seconds`
+              : "Standby"}
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FFEBD3] p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Alert Status
+          </p>
+
+          <p className="mt-2 font-semibold text-[#17323A]">
+            {sosActive
+              ? "Emergency sequence in progress"
+              : "System ready"}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-xl border border-gray-200 p-4">
+        <p className="text-sm text-gray-600">
+          <span className="font-semibold text-[#17323A]">
+            Device-controlled SOS:
+          </span>{" "}
+          Emergency detection and disarm actions are handled by the GuardianGo
+          wearable. This dashboard currently displays the received status only.
+        </p>
+      </div>
     </div>
   );
 }
-
 
 /* =========================================================
    SAFETY CARD
