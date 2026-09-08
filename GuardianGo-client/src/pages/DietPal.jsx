@@ -10,21 +10,29 @@ import {
 
 function DietPal() {
   const [calories, setCalories] = useState("");
-  const [planGenerated, setPlanGenerated] = useState(false);
+  const [plan, setPlan] = useState(null);
 
   const generatePlan = () => {
-    if (calories) {
-      setPlanGenerated(true);
+    const target = Number(calories);
+
+    if (!target || target < 1000 || target > 5000) {
+      setPlan(null);
+      return;
     }
+
+    setPlan({
+      breakfast: Math.round(target * 0.25),
+      lunch: Math.round(target * 0.32),
+      snack: Math.round(target * 0.13),
+      dinner: Math.round(target * 0.30),
+    });
   };
 
   return (
     <div className="py-12 sm:py-16 lg:py-20">
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div className="max-w-3xl">
-
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[#67A2C5]">
             Diet Pal
           </p>
@@ -34,10 +42,9 @@ function DietPal() {
           </h1>
 
           <p className="mt-4 text-sm leading-7 text-[#17323A]/60">
-            Understand your calorie requirements and generate a
-            simple daily meal structure.
+            Enter a daily calorie target to create a simple
+            meal structure for planning purposes.
           </p>
-
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
@@ -64,6 +71,8 @@ function DietPal() {
 
             <input
               type="number"
+              min="1000"
+              max="5000"
               value={calories}
               onChange={(e) => setCalories(e.target.value)}
               placeholder="e.g. 2200"
@@ -72,11 +81,17 @@ function DietPal() {
 
             <button
               onClick={generatePlan}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#9BCEC1] py-3.5 text-sm font-extrabold text-[#17323A]"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#9BCEC1] py-3.5 text-sm font-extrabold text-[#17323A] transition hover:opacity-90"
             >
               Generate Diet Plan
               <Plus size={17} />
             </button>
+
+            <p className="mt-4 text-xs leading-5 text-white/40">
+              Enter a value between 1000 and 5000 kcal.
+              This tool provides a basic planning structure,
+              not medical or dietary advice.
+            </p>
 
           </section>
 
@@ -101,7 +116,7 @@ function DietPal() {
 
             </div>
 
-            {!planGenerated ? (
+            {!plan ? (
               <div className="mt-10 rounded-3xl bg-[#FFEBD3] p-7 text-center">
 
                 <Apple className="mx-auto text-[#67A2C5]" size={32} />
@@ -117,25 +132,25 @@ function DietPal() {
                 <Meal
                   title="Breakfast"
                   food="Oats + banana + Greek yogurt"
-                  calories="500 kcal"
+                  calories={`${plan.breakfast} kcal`}
                 />
 
                 <Meal
                   title="Lunch"
                   food="Brown rice + vegetables + protein"
-                  calories="650 kcal"
+                  calories={`${plan.lunch} kcal`}
                 />
 
                 <Meal
                   title="Evening Snack"
                   food="Fruit + nuts"
-                  calories="250 kcal"
+                  calories={`${plan.snack} kcal`}
                 />
 
                 <Meal
                   title="Dinner"
                   food="Dal + vegetables + roti"
-                  calories="600 kcal"
+                  calories={`${plan.dinner} kcal`}
                 />
 
               </div>
@@ -167,9 +182,9 @@ function DietPal() {
             />
 
             <InfoCard
-              icon={ActivityIcon}
+              icon={Flame}
               title="Calories Out"
-              text="Energy used through daily movement and activity."
+              text="Energy used by the body through daily movement and activity."
             />
 
           </div>
@@ -177,7 +192,6 @@ function DietPal() {
         </section>
 
       </div>
-
     </div>
   );
 }
@@ -220,10 +234,6 @@ function InfoCard({ icon: Icon, title, text }) {
 
     </div>
   );
-}
-
-function ActivityIcon(props) {
-  return <Flame {...props} />;
 }
 
 export default DietPal;
