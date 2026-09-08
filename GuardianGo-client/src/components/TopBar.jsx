@@ -55,17 +55,17 @@ function TopBar() {
           )}
 
           {isLoggedIn ? (
-            <Link
-              to="/about-us"
-              className="flex items-center gap-2 rounded-full bg-white/70 px-3 py-2 text-sm font-semibold shadow-sm transition hover:bg-white"
-            >
-              <CircleUserRound size={19} />
+              <button
+                type="button"
+                className="flex items-center gap-2 rounded-full bg-white/70 px-3 py-2 text-sm font-semibold shadow-sm transition hover:bg-white"
+              >
+                <CircleUserRound size={19} />
 
-              <span className="hidden sm:inline">
-                My Profile
-              </span>
-            </Link>
-          ) : (
+                <span className="hidden sm:inline">
+                  My Profile
+                </span>
+              </button>
+            ) : (
             <button className="flex items-center gap-2 rounded-full bg-[#17323A] px-4 py-2.5 text-sm font-semibold text-white">
               <LogIn size={17} />
               Sign In / Sign Up

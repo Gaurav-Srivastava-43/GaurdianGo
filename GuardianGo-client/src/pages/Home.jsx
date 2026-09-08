@@ -6,6 +6,7 @@ import {
   Activity,
   Footprints,
   BrainCircuit,
+  Cpu,
   Cloud,
 } from "lucide-react";
 
@@ -75,9 +76,9 @@ function Home() {
 
             <div className="absolute -inset-10 rounded-full bg-[#67A2C5]/20 blur-3xl" />
 
-            <div className="relative rounded-[3rem] bg-[#67A2C5] p-4 shadow-2xl">
+            <div className="relative rounded-4xl bg-[#67A2C5] p-3 shadow-2xl sm:rounded-[3rem] sm:p-4">
 
-              <div className="rounded-[2.4rem] bg-[#17323A] p-6 text-white">
+              <div className="rounded-[1.7rem] bg-[#17323A] p-4 text-white sm:rounded-[2.4rem] sm:p-6"> 
 
                 <div className="flex items-center justify-between">
 
@@ -150,11 +151,13 @@ function Home() {
 
                 </div>
 
-                <button className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFB6A6] py-3.5 text-sm font-extrabold text-[#17323A]">
+                <Link
+                  to="/dashboard"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFB6A6] py-3.5 text-sm font-extrabold text-[#17323A] transition hover:opacity-90"
+                >
                   <ShieldAlert size={18} />
                   Emergency SOS
-                </button>
-
+                </Link>
               </div>
 
             </div>
@@ -227,9 +230,9 @@ function Home() {
             />
 
             <Feature
-              icon={Footprints}
-              title="Fitness Tracking"
-              text="Steps, activities and calorie estimation."
+              icon={Cpu}
+              title="Edge AI"
+              text="Recognizes help words to initiate the SOS workflow."
             />
 
             <Feature
