@@ -129,12 +129,14 @@ function Dashboard() {
               title="Diabetes Risk Check"
               description="Enter basic health measurements to run your diabetes risk model."
               accent="bg-[#FFB6A6]"
+              link="https://diabetes-risk-prediction-app-ysurfj8nbs5quepvzntdmo.streamlit.app/"
             />
 
             <HealthTool
               title="Heart Attack Risk Check"
               description="Use patient health parameters with your planned ML risk model."
               accent="bg-[#67A2C5]"
+              link = ""
             />
 
           </div>
@@ -343,7 +345,7 @@ function Progress({ icon: Icon, title, value, percent }) {
   );
 }
 
-function HealthTool({ title, description, accent }) {
+function HealthTool({ title, description, accent, link }) {
   return (
     <div className="rounded-4xl bg-white/65 p-6 shadow-sm ring-1 ring-white">
 
@@ -357,9 +359,12 @@ function HealthTool({ title, description, accent }) {
         {description}
       </p>
 
-      <button className="mt-6 rounded-full bg-[#17323A] px-5 py-3 text-xs font-bold text-white">
+      <a className="mt-6 inline-block rounded-full bg-[#17323A] px-5 py-3 text-s font-bold text-white"
+      href = {link}
+      target="_blank">
         Open Health Check
-      </button>
+      </a>
+    
 
     </div>
   );
